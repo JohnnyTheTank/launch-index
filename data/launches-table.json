@@ -7378,5 +7378,17 @@
     "outcome": "Success",
     "mission": "SBST R-7",
     "tag": "2026-272"
+  },
+  {
+    "date": "2026-12-01",
+    "time": "01:49",
+    "vehicle": "Lijian-1",
+    "provider": "CAS Space",
+    "country": "China",
+    "site": "Yangjiang, South China Sea",
+    "orbit": "SSO",
+    "outcome": "Success",
+    "mission": "-",
+    "tag": "2026-273"
   }
 ]
