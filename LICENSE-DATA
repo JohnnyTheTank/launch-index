@@ -1,0 +1,20 @@
+The compiled dataset in the data/ directory (the launch log, published-price
+table, and derived statistics) is dedicated to reuse under the Creative
+Commons Attribution 4.0 International license (CC BY 4.0):
+
+    https://creativecommons.org/licenses/by/4.0/
+
+You are free to share and adapt the compiled dataset, even commercially,
+provided you give appropriate credit, provide a link to the license, and
+indicate if changes were made.
+
+Attribution should name Jackson Pope as the author of the LEO Launch Cost &
+Cadence Index, and Jonathan McDowell / the General Catalog of Artificial
+Space Objects (GCAT) as the source of the underlying launch list.
+
+The raw GCAT files remain copyright Jonathan McDowell. This index is a
+derived compilation and does not replace GCAT. Please also credit GCAT when
+you reuse the launch list.
+
+Site code (HTML, CSS, JavaScript, and Python) is separately licensed under
+the MIT License; see LICENSE.

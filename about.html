@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About — LEO Launch Cost &amp; Cadence Index</title>
+  <meta name="description" content="About the LEO Launch Cost &amp; Cadence Index, a public launch tracker compiled by Jackson Pope from Jonathan McDowell’s GCAT.">
+  <meta name="author" content="Jackson Pope">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/meta.js"></script>
+  <script src="js/common.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="currentColor" opacity="0.16"/>
+          <path d="M6 26C14 26 18 12 26 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="26" cy="7" r="2.3" fill="#b85a2a"/>
+        </svg>
+        <span class="brand-text">
+          <strong>LEO Launch Index</strong>
+          <span>Cost &amp; cadence</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="launches.html">Launch log</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html" aria-current="page">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-body">
+      <p class="eyebrow">About</p>
+      <h1>About this index</h1>
+      <div class="prose" style="margin-top: 1.25rem;">
+        <p>The LEO Launch Cost &amp; Cadence Index is a public tracker of every orbital launch attempt worldwide since January 2025. It is compiled by Jackson Pope, a high school student, from Jonathan McDowell’s General Catalog of Artificial Space Objects (GCAT).</p>
+        <p>The project has two jobs. One is cadence: a complete, citable log of who is flying, from where, to which class of orbit, and whether the attempt succeeded. The other is cost, treated more carefully. Real per-launch prices are almost never public, so the index does not invent them. It records only vehicle-level figures that a primary or closely reported official source has published, and it keeps the caveats next to the numbers.</p>
+        <p>The name refers to low-Earth orbit because that is where most flights go and where dollars-per-kilogram comparisons are usually made. The log itself covers all orbital classes, including sun-synchronous, geostationary transfer, medium Earth, highly elliptical, and deep-space departures.</p>
+        <p>The site is static and the dataset is open. You can download the launch log and the published-price table as CSV or JSON. The compiled dataset is released under CC BY 4.0; the site code is MIT licensed. GCAT remains copyright Jonathan McDowell and should be credited whenever the launch list is reused.</p>
+        <p>For the counting rules, limitations, and a full source list, see the <a href="methodology.html">methodology page</a>. To browse or filter the flights, open the <a href="launches.html">launch log</a>.</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">LEO Launch Cost &amp; Cadence Index</p>
+        <p>Compiled by Jackson Pope from Jonathan McDowell’s GCAT. Last updated <span data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</span>.</p>
+      </div>
+      <div>
+        <h2>Open data</h2>
+        <ul>
+          <li><a href="data/launches.csv" download>Launch log (CSV)</a></li>
+          <li><a href="data/launches.json" download>Launch log (JSON)</a></li>
+          <li><a href="data/prices.csv" download>Published prices (CSV)</a></li>
+          <li>Dataset: CC BY 4.0 · Code: MIT</li>
+        </ul>
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="launches.html">Launch log</a></li>
+          <li><a href="methodology.html">Methodology &amp; sources</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

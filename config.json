@@ -1,0 +1,9 @@
+{
+  "title": "LEO Launch Cost & Cadence Index",
+  "author": "Jackson Pope",
+  "version": "1",
+  "site_url": "https://jackson-the-pope.github.io/launch-index/",
+  "coverage_start": "2025-01-01",
+  "gcat_launch_url": "https://planet4589.org/space/gcat/tsv/launch/launch.tsv",
+  "gcat_sites_url": "https://planet4589.org/space/gcat/tsv/tables/sites.tsv"
+}

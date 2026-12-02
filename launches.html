@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Launch log — LEO Launch Cost &amp; Cadence Index</title>
+  <meta name="description" content="A searchable, sortable log of every orbital launch attempt in the LEO Launch Cost &amp; Cadence Index, compiled by Jackson Pope from GCAT.">
+  <meta name="author" content="Jackson Pope">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/meta.js"></script>
+  <script src="js/common.js" defer></script>
+  <script src="js/table.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="currentColor" opacity="0.16"/>
+          <path d="M6 26C14 26 18 12 26 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="26" cy="7" r="2.3" fill="#b85a2a"/>
+        </svg>
+        <span class="brand-text">
+          <strong>LEO Launch Index</strong>
+          <span>Cost &amp; cadence</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html">Overview</a>
+        <a href="launches.html" aria-current="page">Launch log</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap page-body">
+      <p class="eyebrow">The log</p>
+      <h1>Launch log</h1>
+      <p class="dek">Dates are UTC. Filters and sort change only what is shown. Search also matches mission names and GCAT launch tags. The underlying log is rebuilt from GCAT by the site’s update script.</p>
+      <p class="meta-line">
+        <span>Last updated <time data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</time></span>
+        <span aria-hidden="true">·</span>
+        <span>Coverage <time data-meta="coverage_start_pretty">4 January 2025</time> – <time data-meta="coverage_end_pretty">30 November 2026</time></span>
+        <span aria-hidden="true">·</span>
+        <a href="data/launches.csv" download>CSV</a>
+        <a href="data/launches.json" download>JSON</a>
+      </p>
+
+      <p id="data-error" class="callout" hidden></p>
+
+      <form class="filters" id="filters" style="margin-top: 1.6rem;" onsubmit="return false;" aria-label="Filter launches">
+        <div class="field">
+          <label for="filter-year">Year</label>
+          <select id="filter-year">
+            <option value="all">All years</option>
+            <option value="2025">2025</option>
+            <option value="2026">2026</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-provider">Provider</label>
+          <select id="filter-provider"><option value="all">All providers</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-country">Country</label>
+          <select id="filter-country"><option value="all">All countries</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-vehicle">Vehicle</label>
+          <select id="filter-vehicle"><option value="all">All vehicles</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-orbit">Orbit</label>
+          <select id="filter-orbit"><option value="all">All orbits</option></select>
+        </div>
+        <div class="field">
+          <label for="filter-outcome">Outcome</label>
+          <select id="filter-outcome"><option value="all">All outcomes</option></select>
+        </div>
+        <div class="field grow">
+          <label for="filter-q">Search</label>
+          <input id="filter-q" type="search" placeholder="Vehicle, site, mission, tag" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="filter-pagesize">Rows</label>
+          <select id="filter-pagesize">
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-reset">&nbsp;</label>
+          <button type="button" class="btn" id="filter-reset">Reset</button>
+        </div>
+      </form>
+
+      <div class="toolbar">
+        <p id="table-status">Loading launches…</p>
+      </div>
+
+      <div class="table-scroll">
+        <table class="data compact" id="launch-table">
+          <thead>
+            <tr>
+              <th class="sortable num" data-sort="date" scope="col">Date</th>
+              <th class="sortable" data-sort="vehicle" scope="col">Vehicle</th>
+              <th class="sortable" data-sort="provider" scope="col">Provider</th>
+              <th class="sortable" data-sort="country" scope="col">Country</th>
+              <th class="sortable" data-sort="site" scope="col">Site</th>
+              <th class="sortable" data-sort="orbit" scope="col">Orbit</th>
+              <th class="sortable" data-sort="outcome" scope="col">Outcome</th>
+              <th class="sortable" data-sort="mission" scope="col">Mission</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="8">Loading…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="pager">
+        <button type="button" class="btn" id="page-prev">Previous</button>
+        <span id="page-label">Page 1</span>
+        <button type="button" class="btn" id="page-next">Next</button>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">LEO Launch Cost &amp; Cadence Index</p>
+        <p>Compiled by Jackson Pope from Jonathan McDowell’s GCAT. Last updated <span data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</span>.</p>
+      </div>
+      <div>
+        <h2>Open data</h2>
+        <ul>
+          <li><a href="data/launches.csv" download>Launch log (CSV)</a></li>
+          <li><a href="data/launches.json" download>Launch log (JSON)</a></li>
+          <li>Dataset: CC BY 4.0 · Code: MIT</li>
+        </ul>
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="index.html">Overview</a></li>
+          <li><a href="methodology.html">Methodology &amp; sources</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

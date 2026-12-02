@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEO Launch Cost &amp; Cadence Index — Jackson Pope</title>
+  <meta name="description" content="Every orbital launch attempt worldwide from January 2025 on, with cadence, provider and country shares, and the few vehicles that publish a price. Compiled by Jackson Pope from Jonathan McDowell’s GCAT.">
+  <meta name="author" content="Jackson Pope">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="LEO Launch Cost &amp; Cadence Index">
+  <meta property="og:description" content="A public tracker of every orbital launch attempt since January 2025, with cadence, shares, and published prices. Compiled by Jackson Pope from GCAT.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/meta.js"></script>
+  <script src="js/common.js" defer></script>
+  <script src="vendor/chart.umd.min.js" defer></script>
+  <script src="js/charts.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html">
+        <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="6" fill="currentColor" opacity="0.16"/>
+          <path d="M6 26C14 26 18 12 26 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="26" cy="7" r="2.3" fill="#b85a2a"/>
+        </svg>
+        <span class="brand-text">
+          <strong>LEO Launch Index</strong>
+          <span>Cost &amp; cadence</span>
+        </span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="index.html" aria-current="page">Overview</a>
+        <a href="launches.html">Launch log</a>
+        <a href="methodology.html">Methodology</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <header class="hero">
+        <p class="eyebrow">A public orbital-launch tracker</p>
+        <h1>LEO Launch Cost &amp; Cadence Index</h1>
+        <p class="dek">Every orbital launch attempt worldwide from 4 January 2025 through 30 November 2026, with cadence, provider and country shares, and the few vehicles that have a public price.</p>
+        <p class="meta-line">
+          <span>Compiled by Jackson Pope</span>
+          <span aria-hidden="true">·</span>
+          <span>Last updated <time data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</time></span>
+          <span aria-hidden="true">·</span>
+          <span>GCAT snapshot <time data-meta="gcat_updated_pretty">1 December 2026, 00:06:49 UTC</time></span>
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="launches.html">Browse the launch log</a>
+          <a class="btn" href="data/launches.csv" download>Download CSV</a>
+          <a class="btn" href="data/launches.json" download>Download JSON</a>
+          <a class="btn" href="methodology.html#cite">How to cite</a>
+        </div>
+      </header>
+
+      <p id="data-error" class="callout" hidden></p>
+
+      <section class="section" id="overview" style="border-top:0; padding-top:1.6rem;">
+        <p class="section-kicker">Overview</p>
+        <h2>The picture so far</h2>
+        <p class="lede">Cadence and outcomes are complete for this window. Public prices are not, and are kept in a separate table with sources rather than written onto each flight.</p>
+        <div class="metrics" aria-label="Headline statistics">
+          <div class="metric">
+            <div class="metric-value" id="stat-n">615</div>
+            <div class="metric-label">Orbital attempts</div>
+            <div class="metric-detail" id="stat-n-detail">4 January 2025 – 30 November 2026</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value" id="stat-y0">330</div>
+            <div class="metric-label" id="stat-y0-label">In 2025</div>
+            <div class="metric-detail" id="stat-y0-detail">Record year in this catalog</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value" id="stat-y1">285</div>
+            <div class="metric-label" id="stat-y1-label">In 2026</div>
+            <div class="metric-detail" id="stat-y1-detail">Through 30 November, 11 months</div>
+          </div>
+          <div class="metric">
+            <div class="metric-value" id="stat-success">96.4%</div>
+            <div class="metric-label">Full success rate</div>
+            <div class="metric-detail" id="stat-success-detail">593 of 615; 3 partial outcomes excluded</div>
+          </div>
+        </div>
+        <div class="callout">
+          <p id="overview-callout">2025 was the busiest year in this catalog, at 330 attempts. Through 30 November, 2026 is running a little slower, at 25.9 attempts a month versus 27.5 in 2025. SpaceX flew 302 attempts (49%). U.S. launch sites accounted for 326 (53%), and China for 180 (29%).</p>
+        </div>
+      </section>
+
+      <section class="section" id="cadence">
+        <p class="section-kicker">Cadence</p>
+        <h2>Monthly launch attempts</h2>
+        <p class="caption">Stacked counts of orbital attempts by month, UTC. China is all launches from Chinese sites, including commercial providers. Other is everything that is not SpaceX and not a Chinese-site launch.</p>
+        <div class="chart-card">
+          <div class="chart-wrap" style="height: 22rem;">
+            <canvas id="chart-cadence" aria-label="Monthly orbital launch attempts stacked by SpaceX, China, and other"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="share">
+        <p class="section-kicker">Who is flying</p>
+        <h2>Providers, countries, and orbits</h2>
+        <p class="caption">Provider is the GCAT launch agency, mapped to a public name. CASC groups CALT, SAST, CGWIC, China Rocket, and CASC commercial-rocket units. Chinese commercial firms are counted separately. Country is the launch-site state: Electron flights from Mahia are New Zealand, Baikonur is attributed to Russia, and Kourou to France.</p>
+        <div class="grid-2">
+          <div class="chart-card">
+            <h3>By provider</h3>
+            <p class="caption">Attempts in this window.</p>
+            <div class="chart-wrap" style="height: 22rem;">
+              <canvas id="chart-providers" aria-label="Launch attempts by provider"></canvas>
+            </div>
+          </div>
+          <div class="chart-card">
+            <h3>By launch-site country</h3>
+            <p class="caption">Attempts in this window.</p>
+            <div class="chart-wrap" style="height: 22rem;">
+              <canvas id="chart-countries" aria-label="Launch attempts by country of the launch site"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="chart-card" style="margin-top: 1.25rem;">
+          <h3>Orbit class</h3>
+          <p class="caption">Where the payload was aimed, grouped from the GCAT launch-profile code.</p>
+          <div class="chart-wrap" style="height: 18rem; max-width: 36rem; margin: 0 auto;">
+            <canvas id="chart-orbit" aria-label="Share of launches by orbit class"></canvas>
+          </div>
+          <p class="note" id="orbit-note">Other orbits are MEO, Beyond (including lunar and deep-space departures), and HEO (Molniya-class flights). ISS and Chinese space-station flights are counted as LEO. Supersynchronous transfer and GEO missions are counted with GTO.</p>
+        </div>
+      </section>
+
+      <section class="section" id="prices">
+        <p class="section-kicker">Published prices</p>
+        <h2>Implied dollars per kilogram to LEO</h2>
+        <p class="caption">These are not official LEO list prices. Almost no individual launch has a publicly reported contract price, so the log leaves that field blank. The figures below are vehicle-level: an official list price, a last-published list price, or reported average revenue. Ariane 6 and Vulcan Centaur have no published list price and are omitted from the chart.</p>
+        <div class="prose" style="margin-bottom: 1.15rem;">
+          <p>Implied dollars per kilogram to LEO should be read with the notes in the table. The only officially paired SpaceX figure is $74 million for up to 5.5 tonnes to standard GTO, or about $13,455 per kilogram to that GTO reference. The chart divides a published price by a published LEO payload, which for Falcon 9 and Falcon Heavy mixes a reusable list price with an expendable payload maximum.</p>
+        </div>
+        <div class="chart-card">
+          <div class="chart-wrap" style="height: 14rem;">
+            <canvas id="chart-price" aria-label="Implied dollars per kilogram to LEO for vehicles with a public figure"></canvas>
+          </div>
+        </div>
+        <div class="table-scroll" style="margin-top: 1.25rem;">
+          <table class="data" id="price-table">
+            <thead>
+              <tr>
+                <th>Vehicle</th>
+                <th>Published figure</th>
+                <th>Kind</th>
+                <th>LEO payload</th>
+                <th>Implied $/kg to LEO</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Falcon 9</td>
+                <td class="num">$74 million</td>
+                <td>Official list, standard plan through 2026, up to 5.5 t to GTO</td>
+                <td class="num">22,000 kg</td>
+                <td class="num">$3,364, see note</td>
+              </tr>
+              <tr>
+                <td>Falcon Heavy</td>
+                <td class="num">$97 million</td>
+                <td>Last official reusable list, March 2022; no current list price</td>
+                <td class="num">63,800 kg</td>
+                <td class="num">$1,520, see note</td>
+              </tr>
+              <tr>
+                <td>Electron</td>
+                <td class="num">$8.5 million</td>
+                <td>FY2025 average revenue, not a list price; includes HASTE</td>
+                <td class="num">300 kg</td>
+                <td class="num">$28,333, see note</td>
+              </tr>
+              <tr>
+                <td>Ariane 6</td>
+                <td class="num">—</td>
+                <td>No published list price</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+              <tr>
+                <td>Vulcan Centaur</td>
+                <td class="num">—</td>
+                <td>No published list price</td>
+                <td class="num">—</td>
+                <td class="num">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">Falcon 9 price and the 22,000 kg expendable LEO figure are from SpaceX’s Capabilities &amp; Services brochure, retrieved 1 December 2026. The brochure says performance is the maximum on a fully expendable vehicle, while $74 million is the standard payment plan. Falcon Heavy’s $97 million comes from Space.com on 23 March 2022, reporting SpaceX’s then-current Capabilities &amp; Services page; the 63,800 kg expendable LEO payload is from Wikipedia’s Falcon Heavy article citing SpaceX, retrieved 1 December 2026. Electron average revenue is from Rocket Lab’s Form 10-K for the year ended 31 December 2025, Item 7: revenue per launch was $8.5 million in 2025, $7.8 million in 2024, and $7.1 million in 2023. The 300 kg LEO payload is from Rocket Lab’s Electron page, retrieved 1 December 2026. Full sources are listed on the <a href="methodology.html#sources">methodology page</a>.</p>
+        <p class="note"><a href="data/prices.csv" download>Download the published-price table (CSV)</a> · <a href="data/prices.json" download>JSON</a></p>
+      </section>
+
+      <section class="section" id="cite">
+        <p class="section-kicker">Citation</p>
+        <h2>How to cite</h2>
+        <p class="lede">Please cite Jackson Pope as the author of this index, and Jonathan McDowell / GCAT as the source of the launch log. Replace the placeholder URL with the public address once the site is published.</p>
+        <div class="cite">
+          <button type="button" class="copy-btn" data-copy-cite>Copy</button>
+          <p data-cite>Pope, Jackson. “LEO Launch Cost &amp; Cadence Index.” Version 1. 1 December 2026. Launch log compiled from Jonathan McDowell, General Catalog of Artificial Space Objects (GCAT), data update 1 December 2026, 00:06:49 UTC. https://jackson-the-pope.github.io/launch-index/</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-grid">
+      <div>
+        <p class="footer-brand">LEO Launch Cost &amp; Cadence Index</p>
+        <p>Compiled by Jackson Pope from Jonathan McDowell’s General Catalog of Artificial Space Objects. Last updated <span data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</span>.</p>
+      </div>
+      <div>
+        <h2>Open data</h2>
+        <ul>
+          <li><a href="data/launches.csv" download>Launch log (CSV)</a></li>
+          <li><a href="data/launches.json" download>Launch log (JSON)</a></li>
+          <li><a href="data/prices.csv" download>Published prices (CSV)</a></li>
+          <li>Dataset: CC BY 4.0 · Code: MIT</li>
+        </ul>
+      </div>
+      <div>
+        <h2>On this site</h2>
+        <ul>
+          <li><a href="launches.html">Launch log</a></li>
+          <li><a href="methodology.html">Methodology &amp; sources</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
