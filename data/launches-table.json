@@ -7390,5 +7390,17 @@
     "outcome": "Success",
     "mission": "-",
     "tag": "2026-273"
+  },
+  {
+    "date": "2026-12-02",
+    "time": "11:56",
+    "vehicle": "Kuaizhou-11",
+    "provider": "ExPace",
+    "country": "China",
+    "site": "Jiuquan",
+    "orbit": "LEO",
+    "outcome": "Success",
+    "mission": "Dier-6/Dier-11",
+    "tag": "2026-274"
   }
 ]
