@@ -1,21 +1,21 @@
 {
   "coverage_start": "2025-01-04",
-  "coverage_end": "2026-12-02",
-  "n": 617,
+  "coverage_end": "2026-12-03",
+  "n": 618,
   "by_year": {
     "2025": 330,
-    "2026": 287
+    "2026": 288
   },
   "n_2025": 330,
-  "n_2026": 287,
+  "n_2026": 288,
   "outcomes": {
-    "Success": 594,
+    "Success": 595,
     "Failure": 19,
     "Partial failure": 2,
     "Partial success": 1,
     "Success (near-orbital)": 1
   },
-  "full_success": 595,
+  "full_success": 596,
   "partial": 3,
   "failures": 19,
   "full_success_rate": 96.4,
@@ -81,11 +81,11 @@
       4
     ],
     [
-      "Northrop Grumman",
-      3
+      "GK Launch Services",
+      4
     ],
     [
-      "GK Launch Services",
+      "Northrop Grumman",
       3
     ],
     [
@@ -176,7 +176,7 @@
     ],
     [
       "Russia",
-      34
+      35
     ],
     [
       "France",
@@ -218,7 +218,7 @@
   "orbits": [
     [
       "LEO",
-      381
+      382
     ],
     [
       "SSO",
@@ -255,11 +255,11 @@
       20
     ],
     [
-      "Long March 3B",
-      16
+      "Soyuz-2-1B",
+      17
     ],
     [
-      "Soyuz-2-1B",
+      "Long March 3B",
       16
     ],
     [
@@ -599,11 +599,11 @@
     },
     {
       "month": "2026-12",
-      "total": 2,
+      "total": 3,
       "spacex": 0,
       "china": 2,
-      "other": 0,
-      "success": 2,
+      "other": 1,
+      "success": 3,
       "failure": 0,
       "partial": 0
     }
@@ -621,19 +621,19 @@
     "mission": "Thuraya 4-NGS"
   },
   "last": {
-    "date_utc": "2026-12-02",
-    "time_utc": "11:56",
-    "vehicle": "Kuaizhou-11",
-    "provider": "ExPace",
-    "country": "China",
-    "launch_site": "Jiuquan",
+    "date_utc": "2026-12-03",
+    "time_utc": "03:50",
+    "vehicle": "Soyuz-2-1B",
+    "provider": "GK Launch Services",
+    "country": "Russia",
+    "launch_site": "Plesetsk",
     "orbit_class": "LEO",
     "outcome": "Success",
-    "launch_tag": "2026-274",
-    "mission": "Dier-6/Dier-11"
+    "launch_tag": "2026-275",
+    "mission": "Rassvet-3 G3"
   },
-  "gcat_updated": "2026-12-03 00:01:41 UTC",
-  "gcat_updated_pretty": "3 December 2026, 00:01:41 UTC",
-  "as_of": "2026-12-03",
-  "generated_at_pacific": "3 December 2026, 7:58 a.m. Pacific"
+  "gcat_updated": "2026-12-04 01:02:50 UTC",
+  "gcat_updated_pretty": "4 December 2026, 01:02:50 UTC",
+  "as_of": "2026-12-04",
+  "generated_at_pacific": "4 December 2026, 6:44 a.m. Pacific"
 }

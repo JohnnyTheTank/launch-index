@@ -7402,5 +7402,17 @@
     "outcome": "Success",
     "mission": "Dier-6/Dier-11",
     "tag": "2026-274"
+  },
+  {
+    "date": "2026-12-03",
+    "time": "03:50",
+    "vehicle": "Soyuz-2-1B",
+    "provider": "GK Launch Services",
+    "country": "Russia",
+    "site": "Plesetsk",
+    "orbit": "LEO",
+    "outcome": "Success",
+    "mission": "Rassvet-3 G3",
+    "tag": "2026-275"
   }
 ]
