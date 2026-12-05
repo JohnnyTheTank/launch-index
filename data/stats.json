@@ -1,28 +1,28 @@
 {
   "coverage_start": "2025-01-04",
-  "coverage_end": "2026-12-03",
-  "n": 618,
+  "coverage_end": "2026-12-04",
+  "n": 619,
   "by_year": {
     "2025": 330,
-    "2026": 288
+    "2026": 289
   },
   "n_2025": 330,
-  "n_2026": 288,
+  "n_2026": 289,
   "outcomes": {
-    "Success": 595,
+    "Success": 596,
     "Failure": 19,
     "Partial failure": 2,
     "Partial success": 1,
     "Success (near-orbital)": 1
   },
-  "full_success": 596,
+  "full_success": 597,
   "partial": 3,
   "failures": 19,
   "full_success_rate": 96.4,
   "providers": [
     [
       "SpaceX",
-      302
+      303
     ],
     [
       "CASC",
@@ -164,7 +164,7 @@
   "countries": [
     [
       "United States",
-      326
+      327
     ],
     [
       "China",
@@ -218,7 +218,7 @@
   "orbits": [
     [
       "LEO",
-      382
+      383
     ],
     [
       "SSO",
@@ -244,7 +244,7 @@
   "vehicles": [
     [
       "Falcon 9",
-      290
+      291
     ],
     [
       "Electron",
@@ -363,7 +363,7 @@
       3
     ]
   ],
-  "spacex": 302,
+  "spacex": 303,
   "casc": 137,
   "rocket_lab": 38,
   "monthly": [
@@ -599,11 +599,11 @@
     },
     {
       "month": "2026-12",
-      "total": 3,
-      "spacex": 0,
+      "total": 4,
+      "spacex": 1,
       "china": 2,
       "other": 1,
-      "success": 3,
+      "success": 4,
       "failure": 0,
       "partial": 0
     }
@@ -621,19 +621,19 @@
     "mission": "Thuraya 4-NGS"
   },
   "last": {
-    "date_utc": "2026-12-03",
-    "time_utc": "03:50",
-    "vehicle": "Soyuz-2-1B",
-    "provider": "GK Launch Services",
-    "country": "Russia",
-    "launch_site": "Plesetsk",
+    "date_utc": "2026-12-04",
+    "time_utc": "12:55",
+    "vehicle": "Falcon 9",
+    "provider": "SpaceX",
+    "country": "United States",
+    "launch_site": "Cape Canaveral",
     "orbit_class": "LEO",
     "outcome": "Success",
-    "launch_tag": "2026-275",
-    "mission": "Rassvet-3 G3"
+    "launch_tag": "2026-276",
+    "mission": "MDA CHORUS"
   },
-  "gcat_updated": "2026-12-04 01:02:50 UTC",
-  "gcat_updated_pretty": "4 December 2026, 01:02:50 UTC",
-  "as_of": "2026-12-04",
-  "generated_at_pacific": "4 December 2026, 6:44 a.m. Pacific"
+  "gcat_updated": "2026-12-05 01:37:33 UTC",
+  "gcat_updated_pretty": "5 December 2026, 01:37:33 UTC",
+  "as_of": "2026-12-05",
+  "generated_at_pacific": "5 December 2026, 6:25 a.m. Pacific"
 }

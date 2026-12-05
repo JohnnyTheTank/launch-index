@@ -7405,7 +7405,7 @@
   },
   {
     "date": "2026-12-03",
-    "time": "03:50",
+    "time": "03:30",
     "vehicle": "Soyuz-2-1B",
     "provider": "GK Launch Services",
     "country": "Russia",
@@ -7414,5 +7414,17 @@
     "outcome": "Success",
     "mission": "Rassvet-3 G3",
     "tag": "2026-275"
+  },
+  {
+    "date": "2026-12-04",
+    "time": "12:55",
+    "vehicle": "Falcon 9",
+    "provider": "SpaceX",
+    "country": "United States",
+    "site": "Cape Canaveral",
+    "orbit": "LEO",
+    "outcome": "Success",
+    "mission": "MDA CHORUS",
+    "tag": "2026-276"
   }
 ]
