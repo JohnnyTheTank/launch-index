@@ -97,3 +97,7 @@ After you set `site_url` and rerun `update.py`, the citation on the site will lo
 The live site is [https://jackson-the-pope.github.io/launch-index/](https://jackson-the-pope.github.io/launch-index/). GitHub Pages deploys from the `main` branch root. A scheduled GitHub Action runs `python3 update.py` daily to refresh the launch log.
 
 If the public URL changes, set `site_url` in `config.json` and rerun `update.py` so the citation block stays correct.
+
+## Design and imagery
+
+The site uses a dark, photography-led design with the Barlow typeface (Google Fonts). All photographs in `img/` are public-domain U.S. government works (NASA and U.S. Space Force) from Wikimedia Commons, resized to WebP; each is credited with a link to its Commons file page on the About page. The project is independent and not affiliated with any launch provider or agency.

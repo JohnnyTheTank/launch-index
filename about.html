@@ -4,76 +4,175 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About — LEO Launch Cost &amp; Cadence Index</title>
-  <meta name="description" content="About the LEO Launch Cost &amp; Cadence Index, a public launch tracker compiled by Jackson Pope from Jonathan McDowell’s GCAT.">
+  <meta name="description" content="About the LEO Launch Cost &amp; Cadence Index, an independent public launch tracker compiled by Jackson Pope from Jonathan McDowell’s GCAT.">
   <meta name="author" content="Jackson Pope">
+  <meta name="theme-color" content="#05070a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="About — LEO Launch Cost &amp; Cadence Index">
+  <meta property="og:description" content="About the LEO Launch Cost &amp; Cadence Index, an independent public launch tracker compiled by Jackson Pope from Jonathan McDowell’s GCAT.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jackson-the-pope.github.io/launch-index/img/hero-arc-1280.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/meta.js"></script>
   <script src="js/common.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="LEO Launch Index, home">
         <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="currentColor" opacity="0.16"/>
-          <path d="M6 26C14 26 18 12 26 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="26" cy="7" r="2.3" fill="#b85a2a"/>
+          <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+          <path d="M6.5 25C14 25 18.5 13 25.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="25.5" cy="7.5" r="2.2" fill="#e0783f"/>
         </svg>
-        <span class="brand-text">
-          <strong>LEO Launch Index</strong>
-          <span>Cost &amp; cadence</span>
-        </span>
+        <span class="brand-word">LEO Launch Index<small>Cost &amp; cadence</small></span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span></span><b class="sr-only">Menu</b>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="index.html">Overview</a>
         <a href="launches.html">Launch log</a>
         <a href="methodology.html">Methodology</a>
         <a href="about.html" aria-current="page">About</a>
+        <a class="nav-data" href="data/launches.csv" download>Get the data</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <div class="wrap page-body">
-      <p class="eyebrow">About</p>
-      <h1>About this index</h1>
-      <div class="prose" style="margin-top: 1.25rem;">
-        <p>The LEO Launch Cost &amp; Cadence Index is a public tracker of every orbital launch attempt worldwide since January 2025. It is compiled by Jackson Pope, a high school student, from Jonathan McDowell’s General Catalog of Artificial Space Objects (GCAT).</p>
-        <p>The project has two jobs. One is cadence: a complete, citable log of who is flying, from where, to which class of orbit, and whether the attempt succeeded. The other is cost, treated more carefully. Real per-launch prices are almost never public, so the index does not invent them. It records only vehicle-level figures that a primary or closely reported official source has published, and it keeps the caveats next to the numbers.</p>
-        <p>The name refers to low-Earth orbit because that is where most flights go and where dollars-per-kilogram comparisons are usually made. The log itself covers all orbital classes, including sun-synchronous, geostationary transfer, medium Earth, highly elliptical, and deep-space departures.</p>
-        <p>The site is static and the dataset is open. You can download the launch log and the published-price table as CSV or JSON. The compiled dataset is released under CC BY 4.0; the site code is MIT licensed. GCAT remains copyright Jonathan McDowell and should be credited whenever the launch list is reused.</p>
-        <p>For the counting rules, limitations, and a full source list, see the <a href="methodology.html">methodology page</a>. To browse or filter the flights, open the <a href="launches.html">launch log</a>.</p>
+    <section class="hero hero--page" aria-labelledby="page-title">
+      <div class="hero-media" style="--pos: 55% 40%"><img src="img/night-arc-1280.webp" srcset="img/night-arc-720.webp 720w, img/night-arc-1280.webp 1280w, img/night-arc-2400.webp 2400w" sizes="100vw" alt="A rocket’s glowing ascent trail curving over palm trees and water at night" fetchpriority="high"></div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">About</p>
+        <h1 id="page-title">A launch tracker, built in the open</h1>
+        <p class="dek">An independent project by Jackson Pope, a high school student, compiled from Jonathan McDowell’s General Catalog of Artificial Space Objects.</p>
       </div>
-    </div>
-  </main>
+      <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:Falcon_9_Starlink_8-6_Launch_(8616999).jpg">Photo: U.S. Space Force / DeAnna Murano</a>
+    </section>
 
+    <section class="section" aria-labelledby="about-title">
+      <div class="wrap two-col">
+        <div data-reveal>
+          <p class="kicker">The project</p>
+          <h2 id="about-title">Why it exists</h2>
+        </div>
+        <div class="prose" data-reveal style="--d: 0.08s">
+          <p class="big">The LEO Launch Cost &amp; Cadence Index is a public tracker of every orbital launch attempt worldwide since January 2025.</p>
+          <p>The project has two jobs. One is cadence: a complete, citable log of who is flying, from where, to which class of orbit, and whether the attempt succeeded. The other is cost, treated more carefully. Real per-launch prices are almost never public, so the index does not invent them. It records only vehicle-level figures that a primary or closely reported official source has published, and it keeps the caveats next to the numbers.</p>
+          <p>The name refers to low-Earth orbit because that is where most flights go and where dollars-per-kilogram comparisons are usually made. The log itself covers all orbital classes, including sun-synchronous, geostationary transfer, medium Earth, highly elliptical, and deep-space departures.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" aria-labelledby="pillars-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Principles</p>
+          <h2 id="pillars-title">How it is run</h2>
+        </div>
+        <div class="pillars" data-reveal>
+          <div><h3>Complete</h3><p>Every orbital attempt in GCAT is counted, including failures and pad explosions, with no editorial filtering.</p></div>
+          <div><h3>Current</h3><p>A scheduled job rebuilds the log from GCAT every day, so new launches appear soon after the catalog records them.</p></div>
+          <div><h3>Open</h3><p>The site is static and the dataset is open: download the launch log and price table as CSV or JSON. Data is CC BY 4.0; code is MIT licensed. GCAT remains copyright Jonathan McDowell and should be credited whenever the launch list is reused.</p></div>
+        </div>
+        <p class="note">For the counting rules, limitations, and a full source list, see the <a href="methodology.html">methodology page</a>. To browse or filter the flights, open the <a href="launches.html">launch log</a>.</p>
+      </div>
+    </section>
+
+    <section class="section" id="credits" aria-labelledby="credits-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Image credits</p>
+          <h2 id="credits-title">Photography</h2>
+          <p class="lede">All photographs on this site are public-domain works of the U.S. government (NASA and the U.S. Space Force), downloaded from Wikimedia Commons and resized for the web. Their use does not imply endorsement by NASA, the U.S. Space Force, or any company whose vehicles appear in them.</p>
+        </div>
+        <ul class="credits">
+          <li data-reveal>
+            <img src="img/hero-arc-720.webp" alt="" loading="lazy" decoding="async" width="720" height="480">
+            <span class="t">Falcon 9 Intelsat G-37 launch, 2023</span>
+            <span class="m">U.S. Space Force photo by Senior Airman Samuel Becker · Public domain (U.S. government work)</span>
+            <span class="m">Used on: Home page hero · <a href="https://commons.wikimedia.org/wiki/File:Falcon_9_Intelsat_G-37_Launch_(7950363).jpg">Wikimedia Commons file page</a></span>
+          </li>
+          <li data-reveal>
+            <img src="img/heavy-liftoff-720.webp" alt="" loading="lazy" decoding="async" width="720" height="480">
+            <span class="t">Falcon Heavy STP-2 launch, 2019</span>
+            <span class="m">NASA / Joel Kowsky · Public domain (U.S. government work)</span>
+            <span class="m">Used on: Home page, “Who is flying” · <a href="https://commons.wikimedia.org/wiki/File:SpaceX_Falcon_Heavy_DoD_STP-2_Launch_(NHQ201906250100).jpg">Wikimedia Commons file page</a></span>
+          </li>
+          <li data-reveal>
+            <img src="img/limb-aurora-720.webp" alt="" loading="lazy" decoding="async" width="720" height="480">
+            <span class="t">Atmospheric limb from the ISS, Expedition 62</span>
+            <span class="m">Earth Science and Remote Sensing Unit, NASA Johnson Space Center · Public domain (U.S. government work)</span>
+            <span class="m">Used on: Home page, “Published prices” · <a href="https://commons.wikimedia.org/wiki/File:ISS062-E-98264_-_View_of_atmospheric_limb.jpg">Wikimedia Commons file page</a></span>
+          </li>
+          <li data-reveal>
+            <img src="img/log-arc-720.webp" alt="" loading="lazy" decoding="async" width="720" height="480">
+            <span class="t">Falcon 9 Starlink 6-45 launch, 2024</span>
+            <span class="m">U.S. Space Force photo by Joshua Conti · Public domain (U.S. government work)</span>
+            <span class="m">Used on: Launch log hero · <a href="https://commons.wikimedia.org/wiki/File:Falcon_9_Starlink_6-45_Launch_(8316286).jpg">Wikimedia Commons file page</a></span>
+          </li>
+          <li data-reveal>
+            <img src="img/iss-limb-720.webp" alt="" loading="lazy" decoding="async" width="720" height="480">
+            <span class="t">Earth’s limb from the ISS, Expedition 47</span>
+            <span class="m">NASA · Public domain (U.S. government work)</span>
+            <span class="m">Used on: Methodology hero · <a href="https://commons.wikimedia.org/wiki/File:ISS-47_Earth%E2%80%99s_limb_during_a_starry_night_pass_above_the_Indian_Ocean.jpg">Wikimedia Commons file page</a></span>
+          </li>
+          <li data-reveal>
+            <img src="img/night-arc-720.webp" alt="" loading="lazy" decoding="async" width="720" height="480">
+            <span class="t">Falcon 9 Starlink 8-6 launch, 2024</span>
+            <span class="m">U.S. Space Force photo by DeAnna Murano · Public domain (U.S. government work)</span>
+            <span class="m">Used on: About and 404 heroes · <a href="https://commons.wikimedia.org/wiki/File:Falcon_9_Starlink_8-6_Launch_(8616999).jpg">Wikimedia Commons file page</a></span>
+          </li>
+        </ul>
+        <p class="note">This is an independent project. It is not affiliated with, sponsored by, or endorsed by SpaceX, Rocket Lab, NASA, the U.S. Space Force, or any other launch provider or agency. Vehicle and company names are used only to identify flights in the public record.</p>
+      </div>
+    </section>
+  </main>
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-brand">LEO Launch Cost &amp; Cadence Index</p>
-        <p>Compiled by Jackson Pope from Jonathan McDowell’s GCAT. Last updated <span data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</span>.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="index.html">
+            <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+          <path d="M6.5 25C14 25 18.5 13 25.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="25.5" cy="7.5" r="2.2" fill="#e0783f"/>
+        </svg>
+            <span class="brand-word">LEO Launch Index<small>Cost &amp; cadence</small></span>
+          </a>
+          <p>An independent, open tracker of every orbital launch attempt since January 2025. Compiled by Jackson Pope from Jonathan McDowell’s General Catalog of Artificial Space Objects.</p>
+          <p>Last updated <time data-meta="generated_at_pacific">4 December 2026, 6:44 a.m. Pacific</time>.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="launches.html">Launch log</a></li>
+            <li><a href="methodology.html">Methodology &amp; sources</a></li>
+            <li><a href="about.html">About &amp; image credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open data</h2>
+          <ul>
+            <li><a href="data/launches.csv" download>Launch log (CSV)</a></li>
+            <li><a href="data/launches.json" download>Launch log (JSON)</a></li>
+            <li><a href="data/prices.csv" download>Published prices (CSV)</a></li>
+            <li><a href="https://github.com/jackson-the-pope/launch-index">Source on GitHub</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2>Open data</h2>
-        <ul>
-          <li><a href="data/launches.csv" download>Launch log (CSV)</a></li>
-          <li><a href="data/launches.json" download>Launch log (JSON)</a></li>
-          <li><a href="data/prices.csv" download>Published prices (CSV)</a></li>
-          <li>Dataset: CC BY 4.0 · Code: MIT</li>
-        </ul>
-      </div>
-      <div>
-        <h2>On this site</h2>
-        <ul>
-          <li><a href="index.html">Overview</a></li>
-          <li><a href="launches.html">Launch log</a></li>
-          <li><a href="methodology.html">Methodology &amp; sources</a></li>
-        </ul>
+      <div class="footer-base">
+        <p>© 2026 Jackson Pope · Data CC BY 4.0 · Code MIT</p>
+        <p>Independent project. Not affiliated with any launch provider or agency.</p>
       </div>
     </div>
   </footer>

@@ -117,7 +117,10 @@
 
     const status = document.getElementById("table-status");
     if (status) {
-      status.textContent = "Showing " + from + "–" + to + " of " + filtered.length.toLocaleString("en-US") + " launches.";
+      status.innerHTML = "";
+      const strong = document.createElement("strong");
+      strong.textContent = filtered.length.toLocaleString("en-US");
+      status.append("Showing " + from + "–" + to + " of ", strong, filtered.length === 1 ? " launch" : " launches");
     }
 
     const tb = document.querySelector("#launch-table tbody");
@@ -134,6 +137,7 @@
         const tr = document.createElement("tr");
         COLUMNS.forEach(function (col) {
           const td = document.createElement("td");
+          td.className = col.key;
           if (col.key === "outcome") {
             const span = document.createElement("span");
             span.className = window.LEO.outcomeClass(r.outcome);
@@ -141,10 +145,24 @@
             td.appendChild(span);
           } else if (col.key === "date") {
             td.textContent = r.date;
-            td.className = "num";
+            td.classList.add("num");
             if (r.time) {
+              const small = document.createElement("small");
+              small.textContent = r.time.slice(0, 5);
+              td.appendChild(small);
               td.title = r.date + " " + r.time + " UTC";
             }
+          } else if (col.key === "mission") {
+            td.textContent = r.mission || "—";
+            if (r.tag) {
+              const small = document.createElement("small");
+              small.textContent = r.tag;
+              td.appendChild(small);
+            }
+          } else if (col.key === "provider" || col.key === "country" || col.key === "site" || col.key === "orbit") {
+            // On narrow screens these four render inline as one meta line.
+            td.textContent = (r[col.key] || "—");
+            td.setAttribute("data-sep", col.key === "orbit" ? "" : " · ");
           } else {
             td.textContent = r[col.key] || "—";
           }
@@ -153,6 +171,8 @@
         tb.appendChild(tr);
       });
     }
+
+    updateChips();
 
     document.querySelectorAll("#launch-table thead th.sortable").forEach(function (th) {
       const k = th.getAttribute("data-sort");
@@ -228,6 +248,26 @@
     set("filter-pagesize", String(state.pageSize));
   }
 
+  function updateChips() {
+    document.querySelectorAll("[data-quick]").forEach(function (chip) {
+      const parts = chip.getAttribute("data-quick").split(":");
+      chip.setAttribute("aria-pressed", state[parts[0]] === parts[1] ? "true" : "false");
+    });
+  }
+
+  function initChips() {
+    document.querySelectorAll("[data-quick]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        const parts = chip.getAttribute("data-quick").split(":");
+        const key = parts[0], val = parts[1];
+        state[key] = state[key] === val ? "all" : val;
+        state.page = 0;
+        applyStateToControls();
+        render();
+      });
+    });
+  }
+
   function resetFilters() {
     state = {
       year: "all", provider: "all", country: "all", vehicle: "all",
@@ -267,6 +307,7 @@
       });
     const q = document.getElementById("filter-q");
     if (q) q.addEventListener("input", readControls);
+    initChips();
     const reset = document.getElementById("filter-reset");
     if (reset) reset.addEventListener("click", resetFilters);
     document.getElementById("page-prev").addEventListener("click", function () {
@@ -276,7 +317,8 @@
       state.page += 1; render();
     });
     document.querySelectorAll("#launch-table thead th.sortable").forEach(function (th) {
-      th.addEventListener("click", function () {
+      const btn = th.querySelector("button") || th;
+      btn.addEventListener("click", function () {
         const k = th.getAttribute("data-sort");
         if (state.sort === k) state.dir = state.dir === "asc" ? "desc" : "asc";
         else { state.sort = k; state.dir = k === "date" ? "desc" : "asc"; }

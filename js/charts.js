@@ -3,32 +3,42 @@
   "use strict";
 
   const COLORS = {
-    spacex: "#12384a",
-    china: "#b85a2a",
-    other: "#8a8f82",
-    ink: "#16181b",
-    muted: "#667078",
-    grid: "rgba(185, 177, 163, 0.55)",
-    orbits: ["#12384a", "#1c4b63", "#b85a2a", "#8a8f82", "#c9844a", "#3c434c"],
-    price: "#12384a"
+    spacex: "#eef1f5",
+    china: "#e0783f",
+    other: "#4f5a68",
+    ink: "#e6eaf0",
+    muted: "#8e98a5",
+    grid: "rgba(255, 255, 255, 0.07)",
+    orbits: ["#eef1f5", "#9aa6b5", "#e0783f", "#4f5a68", "#f0a170", "#2c3440"],
+    price: "#eef1f5",
+    bg: "#0b0e13"
   };
 
   function fontFamily() {
-    return '"IBM Plex Sans", "Segoe UI", sans-serif';
+    return '"Barlow", "Helvetica Neue", Arial, sans-serif';
   }
 
   function baseOptions() {
     return {
       responsive: true,
       maintainAspectRatio: false,
-      animation: false,
+      animation: window.LEO && window.LEO.reduceMotion ? false : { duration: 1100, easing: "easeOutQuart" },
       plugins: {
         legend: {
           labels: { font: { family: fontFamily(), size: 12 }, color: COLORS.ink, boxWidth: 12, boxHeight: 12 }
         },
         tooltip: {
-          titleFont: { family: fontFamily() },
-          bodyFont: { family: fontFamily() }
+          backgroundColor: "rgba(10, 13, 18, 0.96)",
+          borderColor: "rgba(255, 255, 255, 0.16)",
+          borderWidth: 1,
+          cornerRadius: 0,
+          padding: 12,
+          titleColor: "#ffffff",
+          bodyColor: "#c5ccd5",
+          footerColor: "#ffffff",
+          titleFont: { family: fontFamily(), weight: "600" },
+          bodyFont: { family: fontFamily() },
+          footerFont: { family: fontFamily(), weight: "600" }
         }
       }
     };
@@ -39,8 +49,24 @@
     if (el) el.textContent = text;
   }
 
+  // Last UTC day covered by the log window (the rebuild date), e.g. "2026-12-04".
+  function windowEndIso(stats) {
+    const meta = window.LEO_META || {};
+    return meta.window_end || stats.coverage_end || "";
+  }
+
+  let coverageEndIso = "";
+
+  function isCompleteMonth(row) {
+    const y = Number(row.month.slice(0, 4));
+    const m = Number(row.month.slice(5, 7));
+    const last = new Date(Date.UTC(y, m, 0)).toISOString().slice(0, 10);
+    return coverageEndIso > last;
+  }
+
   function fillOverview(stats) {
     const L = window.LEO;
+    coverageEndIso = windowEndIso(stats);
     const n = stats.n;
     const years = stats.by_year || { "2025": stats.n_2025, "2026": stats.n_2026 };
     const yearEntries = Object.keys(years).sort().map(function (y) { return { year: y, n: years[y] }; });
@@ -63,8 +89,8 @@
     if (y1) {
       setText("stat-y1", L.formatInt(y1.n));
       setText("stat-y1-label", "In " + y1.year);
-      const months = (stats.monthly || []).filter(function (m) { return m.month.indexOf(y1.year) === 0; }).length;
-      setText("stat-y1-detail", months === 12 ? "Full year" : "Through " + end + (months ? ", " + months + " months" : ""));
+      const yearDone = coverageEndIso > y1.year + "-12-31";
+      setText("stat-y1-detail", yearDone ? "Full year" : "Year to date, through " + end);
     }
 
     setText("stat-success", L.formatPct(stats.full_success_rate));
@@ -81,8 +107,9 @@
       const y = m.month.slice(0, 4);
       (monthsByYear[y] || (monthsByYear[y] = [])).push(m);
     });
+    // Only complete calendar months count toward the monthly pace.
     function rate(year) {
-      const rows = monthsByYear[year] || [];
+      const rows = (monthsByYear[year] || []).filter(isCompleteMonth);
       const total = rows.reduce(function (s, r) { return s + r.total; }, 0);
       return rows.length ? (total / rows.length) : 0;
     }
@@ -91,7 +118,7 @@
     let pace = "";
     if (r2025 && r2026) {
       const cmp = r2026 < r2025 ? "a little slower" : (r2026 > r2025 ? "a little faster" : "about even");
-      pace = " Through the months on record, " + (yearEntries[1] ? yearEntries[1].year : "the later year") +
+      pace = " Counting complete months only, " + (yearEntries[1] ? yearEntries[1].year : "the later year") +
         " is running " + cmp + ", at " + r2026.toFixed(1) + " attempts a month versus " + r2025.toFixed(1) + " in 2025.";
     }
     const busiest = yearEntries.slice().sort(function (a, b) { return b.n - a.n; })[0];
@@ -100,6 +127,27 @@
       " SpaceX flew " + L.formatInt(stats.spacex) + " attempts (" + spacexShare + "). U.S. launch sites accounted for " +
       L.formatInt(usN) + " (" + L.share(usN, n) + "), and China for " + L.formatInt(cnN) + " (" + L.share(cnN, n) + ").";
     setText("overview-callout", callout.trim());
+
+    setText("share-spacex", spacexShare);
+    setText("share-us", L.share(usN, n));
+    setText("share-cn", L.share(cnN, n));
+
+    const last = stats.last;
+    if (last) {
+      setText("latest-vehicle", last.vehicle || "—");
+      setText("latest-mission", last.mission || last.launch_tag || "");
+      setText("latest-date", last.date_utc + (last.time_utc ? " " + last.time_utc : ""));
+      setText("latest-site", [last.launch_site, last.country].filter(Boolean).join(", "));
+      const out = document.getElementById("latest-outcome");
+      if (out) {
+        out.textContent = "";
+        const b = document.createElement("span");
+        b.className = L.outcomeClass(last.outcome);
+        b.textContent = last.outcome || "—";
+        out.appendChild(b);
+      }
+    }
+    if (L.armCountUps) L.armCountUps();
   }
 
   function cadenceChart(stats) {
@@ -128,7 +176,7 @@
         scales: {
           x: {
             stacked: true,
-            grid: { display: false },
+            grid: { display: false }, border: { color: "rgba(255,255,255,0.18)" },
             ticks: {
               color: COLORS.muted,
               font: { family: fontFamily(), size: 11 },
@@ -143,24 +191,26 @@
             stacked: true,
             beginAtZero: true,
             suggestedMax: 45,
-            grid: { color: COLORS.grid },
+            grid: { color: COLORS.grid }, border: { display: false },
             ticks: { color: COLORS.muted, font: { family: fontFamily(), size: 11 } }
           }
         },
         plugins: Object.assign(baseOptions().plugins, {
-          tooltip: {
+          legend: { display: false },
+          tooltip: Object.assign(baseOptions().plugins.tooltip, {
             callbacks: {
               title: function (items) {
                 if (!items.length) return "";
                 const row = monthly[items[0].dataIndex];
-                return row ? window.LEO.monthLabel(row.month, "year") : "";
+                if (!row) return "";
+                return window.LEO.monthLabel(row.month, "year") + (isCompleteMonth(row) ? "" : " (month to date)");
               },
               footer: function (items) {
                 const row = monthly[items[0].dataIndex];
                 return row ? "Total: " + row.total : "";
               }
             }
-          }
+          })
         })
       })
     });
@@ -178,31 +228,31 @@
         datasets: [{
           data: values,
           backgroundColor: values.map(function (_, i) { return i === 0 ? COLORS.spacex : (i === 1 ? COLORS.china : COLORS.other); }),
-          barPercentage: 0.7,
-          categoryPercentage: 0.85
+          barPercentage: 0.62,
+          categoryPercentage: 0.9
         }]
       },
       options: Object.assign(baseOptions(), {
         indexAxis: "y",
         plugins: {
           legend: { display: false },
-          tooltip: {
+          tooltip: Object.assign(baseOptions().plugins.tooltip, {
             callbacks: {
               label: function (item) {
                 const n = item.raw;
                 return " " + window.LEO.formatInt(n) + "  (" + window.LEO.share(n, total) + ")";
               }
             }
-          }
+          })
         },
         scales: {
           x: {
             beginAtZero: true,
-            grid: { color: COLORS.grid },
+            grid: { color: COLORS.grid }, border: { display: false },
             ticks: { color: COLORS.muted, font: { family: fontFamily(), size: 11 } }
           },
           y: {
-            grid: { display: false },
+            grid: { display: false }, border: { color: "rgba(255,255,255,0.18)" },
             ticks: { color: COLORS.ink, font: { family: fontFamily(), size: 12 } }
           }
         }
@@ -240,21 +290,22 @@
         datasets: [{
           data: parts.map(function (r) { return r[1]; }),
           backgroundColor: COLORS.orbits,
-          borderColor: "#faf7f1",
-          borderWidth: 2
+          borderColor: COLORS.bg,
+          borderWidth: 3,
+          hoverOffset: 6
         }]
       },
       options: Object.assign(baseOptions(), {
-        cutout: "58%",
+        cutout: "72%",
         plugins: {
-          legend: { position: "right", labels: { font: { family: fontFamily(), size: 12 }, color: COLORS.ink } },
-          tooltip: {
+          legend: { position: "right", labels: { font: { family: fontFamily(), size: 13, weight: "600" }, color: COLORS.ink, boxWidth: 12, boxHeight: 12, padding: 16 } },
+          tooltip: Object.assign(baseOptions().plugins.tooltip, {
             callbacks: {
               label: function (item) {
                 return " " + item.label + ": " + window.LEO.formatInt(item.raw) + " (" + window.LEO.share(item.raw, stats.n) + ")";
               }
             }
-          }
+          })
         }
       })
     });
@@ -286,26 +337,26 @@
         datasets: [{
           data: rows.map(function (r) { return r.value; }),
           backgroundColor: rows.map(function (_, i) { return i === 0 ? COLORS.china : COLORS.spacex; }),
-          barPercentage: 0.65
+          barPercentage: 0.6
         }]
       },
       options: Object.assign(baseOptions(), {
         indexAxis: "y",
         plugins: {
           legend: { display: false },
-          tooltip: {
+          tooltip: Object.assign(baseOptions().plugins.tooltip, {
             callbacks: {
               label: function (item) {
                 const row = rows[item.dataIndex];
                 return " " + row.label + " per kg to LEO — " + row.meta;
               }
             }
-          }
+          })
         },
         scales: {
           x: {
             beginAtZero: true,
-            grid: { color: COLORS.grid },
+            grid: { color: COLORS.grid }, border: { display: false },
             ticks: {
               color: COLORS.muted,
               font: { family: fontFamily(), size: 11 },
@@ -313,7 +364,7 @@
             }
           },
           y: {
-            grid: { display: false },
+            grid: { display: false }, border: { color: "rgba(255,255,255,0.18)" },
             ticks: { color: COLORS.ink, font: { family: fontFamily(), size: 12 } }
           }
         }
@@ -345,6 +396,8 @@
         const td = document.createElement("td");
         td.textContent = c;
         if (i === 1 || i === 3 || i === 4) td.className = "num";
+        if (i === 0) td.className = "strong";
+        if (i === 2) td.className = "muted";
         tr.appendChild(td);
       });
       tb.appendChild(tr);
@@ -355,7 +408,8 @@
     const L = window.LEO;
     if (window.Chart) {
       Chart.defaults.font.family = fontFamily();
-      Chart.defaults.color = COLORS.ink;
+      Chart.defaults.color = COLORS.muted;
+      Chart.defaults.borderColor = COLORS.grid;
     }
     try {
       const [stats, prices] = await Promise.all([

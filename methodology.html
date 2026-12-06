@@ -6,73 +6,97 @@
   <title>Methodology &amp; sources — LEO Launch Cost &amp; Cadence Index</title>
   <meta name="description" content="How the LEO Launch Cost &amp; Cadence Index is compiled from Jonathan McDowell’s GCAT, including outcomes, orbit classes, prices, limitations, and how to cite it.">
   <meta name="author" content="Jackson Pope">
+  <meta name="theme-color" content="#05070a">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content="Methodology &amp; sources — LEO Launch Cost &amp; Cadence Index">
+  <meta property="og:description" content="How the LEO Launch Cost &amp; Cadence Index is compiled from Jonathan McDowell’s GCAT, including outcomes, orbit classes, prices, limitations, and how to cite it.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jackson-the-pope.github.io/launch-index/img/hero-arc-1280.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600;6..72,700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/meta.js"></script>
   <script src="js/common.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+  <header class="site-header" data-header>
     <div class="header-inner">
-      <a class="brand" href="index.html">
+      <a class="brand" href="index.html" aria-label="LEO Launch Index, home">
         <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="currentColor" opacity="0.16"/>
-          <path d="M6 26C14 26 18 12 26 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-          <circle cx="26" cy="7" r="2.3" fill="#b85a2a"/>
+          <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+          <path d="M6.5 25C14 25 18.5 13 25.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="25.5" cy="7.5" r="2.2" fill="#e0783f"/>
         </svg>
-        <span class="brand-text">
-          <strong>LEO Launch Index</strong>
-          <span>Cost &amp; cadence</span>
-        </span>
+        <span class="brand-word">LEO Launch Index<small>Cost &amp; cadence</small></span>
       </a>
-      <nav class="nav" aria-label="Primary">
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+        <span></span><b class="sr-only">Menu</b>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary">
         <a href="index.html">Overview</a>
         <a href="launches.html">Launch log</a>
         <a href="methodology.html" aria-current="page">Methodology</a>
         <a href="about.html">About</a>
+        <a class="nav-data" href="data/launches.csv" download>Get the data</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <div class="wrap page-body">
-      <p class="eyebrow">Methods</p>
-      <h1>Methodology &amp; sources</h1>
-      <p class="dek">This page is the rulebook for the index: what is counted, how names and outcomes are assigned, and where the price figures come from. Last updated <time data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</time>.</p>
+    <section class="hero hero--page" aria-labelledby="page-title">
+      <div class="hero-media" style="--pos: 50% 70%"><img src="img/iss-limb-1280.webp" srcset="img/iss-limb-720.webp 720w, img/iss-limb-1280.webp 1280w, img/iss-limb-1600.webp 1600w" sizes="100vw" alt="Earth’s thin blue atmosphere at night beneath a field of stars, seen from the International Space Station" fetchpriority="high"></div>
+      <div class="hero-shade"></div>
+      <div class="wrap hero-content">
+        <p class="eyebrow">Methods</p>
+        <h1 id="page-title">Methodology &amp; sources</h1>
+        <p class="dek">The rulebook for the index: what is counted, how names and outcomes are assigned, and where the price figures come from.</p>
+        <p class="hero-meta"><span>Last updated <strong><time data-meta="generated_at_pacific">4 December 2026, 6:44 a.m. Pacific</time></strong></span></p>
+      </div>
+      <a class="photo-credit" href="https://commons.wikimedia.org/wiki/File:ISS-47_Earth%E2%80%99s_limb_during_a_starry_night_pass_above_the_Indian_Ocean.jpg">Photo: NASA</a>
+    </section>
 
-      <section class="section" id="method" style="padding-top: 1.8rem;">
-        <h2>How the log is built</h2>
-        <ol class="method-list">
-          <li>
-            <strong>Universe</strong>
-            The log includes every GCAT record from 1 January 2025 through the current cutoff whose launch code begins with O (orbital, including pad explosions of intended orbital vehicles), D (deep-space departure), or N (near-orbital). In the 1 December 2026 snapshot the first flight is 4 January 2025, 01:27 UTC, and the last is 30 November 2026, 04:22:05 UTC. No orbital attempt on 1 December 2026 appears in that file. Later updates extend the window through the UTC date of the rebuild.
+    <section class="section" id="method" aria-labelledby="method-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">How the log is built</p>
+          <h2 id="method-title">Five rules</h2>
+        </div>
+        <ol class="steps">
+          <li data-reveal>
+            <h3>Universe</h3>
+            <p>The log includes every GCAT record from 1 January 2025 through the current cutoff whose launch code begins with O (orbital, including pad explosions of intended orbital vehicles), D (deep-space departure), or N (near-orbital). In the 1 December 2026 snapshot the first flight is 4 January 2025, 01:27 UTC, and the last is 30 November 2026, 04:22:05 UTC. No orbital attempt on 1 December 2026 appears in that file. Later updates extend the window through the UTC date of the rebuild.</p>
           </li>
-          <li>
-            <strong>Outcomes</strong>
-            Taken from the GCAT launch-success letter. OS and DS are Success. NS is Success (near-orbital), used once in this window for Soyuz-5 on 30 April 2026. OS with a percentage is Partial success (one flight in the Version 1 snapshot). OF or OE is Failure, including pad explosions. OF with a percentage is Partial failure. Full success rate is the share of flights coded Success or Success (near-orbital). Partial outcomes are counted separately and are excluded from that rate.
+          <li data-reveal>
+            <h3>Outcomes</h3>
+            <p>Taken from the GCAT launch-success letter. OS and DS are Success. NS is Success (near-orbital), used once in this window for Soyuz-5 on 30 April 2026. OS with a percentage is Partial success (one flight in the Version 1 snapshot). OF or OE is Failure, including pad explosions. OF with a percentage is Partial failure. Full success rate is the share of flights coded Success or Success (near-orbital). Partial outcomes are counted separately and are excluded from that rate.</p>
           </li>
-          <li>
-            <strong>Orbit class</strong>
-            Taken from the GCAT launch-profile code. LEO includes ISS and Chinese space-station flights. SSO is separate. MEO includes MEO-transfer missions such as GPS. GTO includes GEO and supersynchronous transfer. Beyond covers deep-space and lunar departures. HEO is used for Molniya-class flights.
+          <li data-reveal>
+            <h3>Orbit class</h3>
+            <p>Taken from the GCAT launch-profile code. LEO includes ISS and Chinese space-station flights. SSO is separate. MEO includes MEO-transfer missions such as GPS. GTO includes GEO and supersynchronous transfer. Beyond covers deep-space and lunar departures. HEO is used for Molniya-class flights.</p>
           </li>
-          <li>
-            <strong>Names and countries</strong>
-            Chang Zheng is rendered as Long March, the standard English name for the same vehicle family. Other vehicle names follow GCAT. Country is the launch-site state in GCAT: Mahia Electron flights are New Zealand, Baikonur is attributed to Russia, and Kourou to France. Kwajalein is listed as a U.S. launch from a U.S. facility in the Marshall Islands.
+          <li data-reveal>
+            <h3>Names &amp; countries</h3>
+            <p>Chang Zheng is rendered as Long March, the standard English name for the same vehicle family. Other vehicle names follow GCAT. Country is the launch-site state in GCAT: Mahia Electron flights are New Zealand, Baikonur is attributed to Russia, and Kourou to France. Kwajalein is listed as a U.S. launch from a U.S. facility in the Marshall Islands.</p>
           </li>
-          <li>
-            <strong>Prices</strong>
-            A price is recorded only when a primary or closely reported official source publishes one, and only at vehicle level. No launch-specific contract prices were entered. Informal estimates for Ariane 6 and Vulcan Centaur are omitted. The published-price table is curated by hand and is not automatically overwritten when the launch log is refreshed.
+          <li data-reveal>
+            <h3>Prices</h3>
+            <p>A price is recorded only when a primary or closely reported official source publishes one, and only at vehicle level. No launch-specific contract prices were entered. Informal estimates for Ariane 6 and Vulcan Centaur are omitted. The published-price table is curated by hand and is not automatically overwritten when the launch log is refreshed.</p>
           </li>
         </ol>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="limitations">
-        <h2>Limitations</h2>
-        <ul class="limits">
+    <section class="section section-alt" id="limitations" aria-labelledby="limits-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Read before citing</p>
+          <h2 id="limits-title">Limitations</h2>
+        </div>
+        <ul class="limits" data-reveal>
           <li>Each edition is a snapshot of the GCAT launch list, not a live feed. The current snapshot time is shown as the GCAT update on every page.</li>
           <li>Wikipedia’s 2025 monthly attempt totals match this log exactly (330). Wikipedia splits some Starship and partial outcomes differently: it counts two May 2025 failures where this log has one failure, and counts Starship Flight 9 (27 May 2025, GCAT 2025-U02) as a success because it reached a marginal orbit.</li>
           <li>Wikipedia’s 2026 list was incomplete at first compilation, with 276 attempts through 26 November. This log had 285 through 30 November. Flight Atlas reported 284 for 2026 as of 1 December 2026; the extra flight here is GCAT’s near-orbital Soyuz-5 (2026-U01).</li>
@@ -82,99 +106,95 @@
           <li>The Falcon 9 and Falcon Heavy dollars-per-kilogram figures mix a reusable list price with an expendable payload and should not be cited as official LEO prices.</li>
           <li>Electron’s $8.5 million figure is average Launch Services revenue, including HASTE, not a published list price.</li>
         </ul>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="cite">
-        <h2>How to cite</h2>
-        <p class="lede">Please cite Jackson Pope as the author of this index, and Jonathan McDowell / GCAT as the source of the launch log. The URL below is a placeholder until the site is published.</p>
-        <div class="cite">
-          <button type="button" class="copy-btn" data-copy-cite>Copy</button>
-          <p data-cite>Pope, Jackson. “LEO Launch Cost &amp; Cadence Index.” Version 1. 1 December 2026. Launch log compiled from Jonathan McDowell, General Catalog of Artificial Space Objects (GCAT), data update 1 December 2026, 00:06:49 UTC. https://jackson-the-pope.github.io/launch-index/</p>
+    <section class="section" id="cite" aria-labelledby="cite-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">Citation</p>
+          <h2 id="cite-title">How to cite</h2>
+          <p class="lede">Please cite Jackson Pope as the author of this index, and Jonathan McDowell / GCAT as the source of the launch log.</p>
         </div>
-      </section>
+        <div class="cite" data-reveal>
+          <button type="button" class="btn btn-sm copy-btn" data-copy-cite>Copy</button>
+          <p data-cite>Pope, Jackson. “LEO Launch Cost &amp; Cadence Index.” Version 1. 4 December 2026. Launch log compiled from Jonathan McDowell, General Catalog of Artificial Space Objects (GCAT), data update 4 December 2026, 01:02:50 UTC. https://jackson-the-pope.github.io/launch-index/</p>
+        </div>
+      </div>
+    </section>
 
-      <section class="section" id="license">
-        <h2>License</h2>
-        <div class="prose">
-          <p>The compiled dataset (the launch log, the published-price table, and derived statistics) is released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Site code is released under the <a href="LICENSE">MIT License</a>.</p>
+    <section class="section" id="license" aria-labelledby="license-title">
+      <div class="wrap two-col">
+        <div data-reveal>
+          <p class="kicker">License</p>
+          <h2 id="license-title">Open by default</h2>
+        </div>
+        <div class="prose" data-reveal style="--d: 0.08s">
+          <p>The compiled dataset (the launch log, the published-price table, and derived statistics) is released under <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. Site code is released under the <a href="https://github.com/jackson-the-pope/launch-index/blob/main/LICENSE">MIT License</a>.</p>
           <p>The raw GCAT files remain copyright Jonathan McDowell. This index is a derived compilation and does not replace GCAT. Please also credit GCAT when you reuse the launch list.</p>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section" id="sources" style="border-bottom: 0;">
-        <h2>Sources</h2>
-        <ol class="sources">
-          <li>
-            <a href="https://planet4589.org/space/gcat/tsv/launch/launch.tsv">GCAT launch list (launch.tsv)</a>
-            <span class="src-meta">planet4589.org · data update 1 December 2026, 00:06 UTC</span>
-          </li>
-          <li>
-            <a href="https://planet4589.org/space/gcat/tsv/tables/sites.tsv">GCAT launch sites (sites.tsv)</a>
-            <span class="src-meta">planet4589.org</span>
-          </li>
-          <li>
-            <a href="https://www.planet4589.org/space/gcat/web/launch/lcols.html">GCAT launch column documentation</a>
-            <span class="src-meta">planet4589.org</span>
-          </li>
-          <li>
-            <a href="https://www.planet4589.org/space/papers/space25.pdf">Space Activities in 2025</a>
-            <span class="src-meta">Jonathan McDowell · 4 February 2026</span>
-          </li>
-          <li>
-            <a href="https://en.wikipedia.org/wiki/2025_in_spaceflight">2025 in spaceflight</a>
-            <span class="src-meta">Wikipedia, used as a monthly-count cross-check</span>
-          </li>
-          <li>
-            <a href="https://en.wikipedia.org/wiki/2026_in_spaceflight">2026 in spaceflight</a>
-            <span class="src-meta">Wikipedia</span>
-          </li>
-          <li>
-            <a href="https://www.spacex.com/assets/media/Capabilities&amp;Services.pdf">SpaceX Capabilities &amp; Services</a>
-            <span class="src-meta">SpaceX · retrieved 1 December 2026</span>
-          </li>
-          <li>
-            <a href="https://www.space.com/spacex-raises-prices-launch-starlink-inflation">SpaceX raises launch and Starlink prices, citing inflation</a>
-            <span class="src-meta">Space.com · 23 March 2022</span>
-          </li>
-          <li>
-            <a href="https://en.wikipedia.org/wiki/Falcon_Heavy">Falcon Heavy</a>
-            <span class="src-meta">Wikipedia, citing SpaceX, for the expendable LEO payload figure</span>
-          </li>
-          <li>
-            <a href="https://rocketlabcorp.com/launch/electron/">Rocket Lab Electron</a>
-            <span class="src-meta">Rocket Lab · 300 kg LEO payload, retrieved 1 December 2026</span>
-          </li>
-          <li>
-            <a href="https://capedge.com/filing/1819994/0001819994-26-000013/10-K">Rocket Lab Form 10-K for FY2025, Item 7</a>
-            <span class="src-meta">CapEdge / SEC · filed 26 February 2026</span>
-          </li>
+    <section class="section section-alt" id="sources" aria-labelledby="sources-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="kicker">References</p>
+          <h2 id="sources-title">Sources</h2>
+        </div>
+        <ol class="sources" data-reveal>
+          <li><a href="https://planet4589.org/space/gcat/tsv/launch/launch.tsv">GCAT launch list (launch.tsv)</a><span class="src-meta">planet4589.org · data update <span data-meta="gcat_updated_pretty">4 December 2026, 01:02:50 UTC</span></span></li>
+          <li><a href="https://planet4589.org/space/gcat/tsv/tables/sites.tsv">GCAT launch sites (sites.tsv)</a><span class="src-meta">planet4589.org</span></li>
+          <li><a href="https://www.planet4589.org/space/gcat/web/launch/lcols.html">GCAT launch column documentation</a><span class="src-meta">planet4589.org</span></li>
+          <li><a href="https://www.planet4589.org/space/papers/space25.pdf">Space Activities in 2025</a><span class="src-meta">Jonathan McDowell · 4 February 2026</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/2025_in_spaceflight">2025 in spaceflight</a><span class="src-meta">Wikipedia, used as a monthly-count cross-check</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/2026_in_spaceflight">2026 in spaceflight</a><span class="src-meta">Wikipedia</span></li>
+          <li><a href="https://www.spacex.com/assets/media/Capabilities&amp;Services.pdf">SpaceX Capabilities &amp; Services</a><span class="src-meta">SpaceX · retrieved 1 December 2026</span></li>
+          <li><a href="https://www.space.com/spacex-raises-prices-launch-starlink-inflation">SpaceX raises launch and Starlink prices, citing inflation</a><span class="src-meta">Space.com · 23 March 2022</span></li>
+          <li><a href="https://en.wikipedia.org/wiki/Falcon_Heavy">Falcon Heavy</a><span class="src-meta">Wikipedia, citing SpaceX, for the expendable LEO payload figure</span></li>
+          <li><a href="https://rocketlabcorp.com/launch/electron/">Rocket Lab Electron</a><span class="src-meta">Rocket Lab · 300 kg LEO payload, retrieved 1 December 2026</span></li>
+          <li><a href="https://capedge.com/filing/1819994/0001819994-26-000013/10-K">Rocket Lab Form 10-K for FY2025, Item 7</a><span class="src-meta">CapEdge / SEC · filed 26 February 2026</span></li>
         </ol>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
-
   <footer class="site-footer">
-    <div class="wrap footer-grid">
-      <div>
-        <p class="footer-brand">LEO Launch Cost &amp; Cadence Index</p>
-        <p>Compiled by Jackson Pope from Jonathan McDowell’s GCAT. Last updated <span data-meta="generated_at_pacific">1 December 2026, 4:41 p.m. Pacific</span>.</p>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <a class="footer-brand" href="index.html">
+            <svg class="brand-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="15" fill="none" stroke="currentColor" stroke-opacity="0.35"/>
+          <path d="M6.5 25C14 25 18.5 13 25.5 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <circle cx="25.5" cy="7.5" r="2.2" fill="#e0783f"/>
+        </svg>
+            <span class="brand-word">LEO Launch Index<small>Cost &amp; cadence</small></span>
+          </a>
+          <p>An independent, open tracker of every orbital launch attempt since January 2025. Compiled by Jackson Pope from Jonathan McDowell’s General Catalog of Artificial Space Objects.</p>
+          <p>Last updated <time data-meta="generated_at_pacific">4 December 2026, 6:44 a.m. Pacific</time>.</p>
+        </div>
+        <div>
+          <h2>Explore</h2>
+          <ul>
+            <li><a href="index.html">Overview</a></li>
+            <li><a href="launches.html">Launch log</a></li>
+            <li><a href="methodology.html">Methodology &amp; sources</a></li>
+            <li><a href="about.html">About &amp; image credits</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Open data</h2>
+          <ul>
+            <li><a href="data/launches.csv" download>Launch log (CSV)</a></li>
+            <li><a href="data/launches.json" download>Launch log (JSON)</a></li>
+            <li><a href="data/prices.csv" download>Published prices (CSV)</a></li>
+            <li><a href="https://github.com/jackson-the-pope/launch-index">Source on GitHub</a></li>
+          </ul>
+        </div>
       </div>
-      <div>
-        <h2>Open data</h2>
-        <ul>
-          <li><a href="data/launches.csv" download>Launch log (CSV)</a></li>
-          <li><a href="data/launches.json" download>Launch log (JSON)</a></li>
-          <li><a href="data/prices.csv" download>Published prices (CSV)</a></li>
-          <li>Dataset: CC BY 4.0 · Code: MIT</li>
-        </ul>
-      </div>
-      <div>
-        <h2>On this site</h2>
-        <ul>
-          <li><a href="index.html">Overview</a></li>
-          <li><a href="launches.html">Launch log</a></li>
-          <li><a href="about.html">About</a></li>
-        </ul>
+      <div class="footer-base">
+        <p>© 2026 Jackson Pope · Data CC BY 4.0 · Code MIT</p>
+        <p>Independent project. Not affiliated with any launch provider or agency.</p>
       </div>
     </div>
   </footer>

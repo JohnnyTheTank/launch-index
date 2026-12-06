@@ -101,8 +101,97 @@
     document.body.removeChild(ta);
   }
 
+
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function initHeader() {
+    const header = $("[data-header]");
+    if (!header) return;
+    const hero = $(".hero");
+    function onScroll() {
+      const limit = hero ? Math.max(40, hero.offsetHeight * 0.12) : 10;
+      header.classList.toggle("is-solid", window.scrollY > limit || document.body.classList.contains("menu-open"));
+    }
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    const toggle = $("[data-menu-toggle]", header);
+    const nav = $("#site-nav");
+    if (!toggle || !nav) return;
+    function setOpen(open) {
+      document.body.classList.toggle("menu-open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      onScroll();
+      if (open) { const first = $("a", nav); if (first) first.focus(); }
+    }
+    toggle.addEventListener("click", function () {
+      setOpen(!document.body.classList.contains("menu-open"));
+    });
+    $$("a", nav).forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && document.body.classList.contains("menu-open")) { setOpen(false); toggle.focus(); }
+    });
+    window.addEventListener("resize", function () {
+      if (window.innerWidth > 896 && document.body.classList.contains("menu-open")) setOpen(false);
+    });
+  }
+
+  function initReveal() {
+    const items = $$("[data-reveal]");
+    if (!items.length) return;
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("is-in"); });
+      return;
+    }
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add("is-in"); io.unobserve(entry.target); }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  // Animate a number from 0 to the element's current text (e.g. "618", "96.4%").
+  function animateNumber(el) {
+    const text = el.textContent.trim();
+    const m = text.match(/^([^0-9-]*)(-?[0-9][0-9,]*(?:\.[0-9]+)?)(.*)$/);
+    if (!m || reduceMotion) return;
+    const prefix = m[1], suffix = m[3];
+    const target = Number(m[2].replace(/,/g, ""));
+    const decimals = (m[2].split(".")[1] || "").length;
+    const useComma = m[2].indexOf(",") >= 0 || target >= 1000;
+    const dur = 1600;
+    const t0 = performance.now();
+    function fmt(v) {
+      const s = v.toFixed(decimals);
+      return useComma ? Number(s).toLocaleString("en-US", { minimumFractionDigits: decimals, maximumFractionDigits: decimals }) : s;
+    }
+    function frame(t) {
+      const p = Math.min(1, (t - t0) / dur);
+      const e = 1 - Math.pow(1 - p, 4);
+      el.textContent = prefix + fmt(target * e) + suffix;
+      if (p < 1) requestAnimationFrame(frame);
+      else el.textContent = text;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Call after the final numbers are written into [data-countup] elements.
+  function armCountUps(root) {
+    const els = $$("[data-countup]", root);
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { animateNumber(entry.target); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.4 });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
   document.addEventListener("DOMContentLoaded", function () {
     applyMeta();
+    initHeader();
+    initReveal();
     document.querySelectorAll("[data-copy-cite]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         const meta = window.LEO_META || {};
@@ -114,6 +203,6 @@
 
   window.LEO = {
     $, $$, formatInt, formatPct, monthLabel, applyMeta, loadJSON,
-    outcomeClass, share, copyText
+    outcomeClass, share, copyText, armCountUps, reduceMotion
   };
 })();
