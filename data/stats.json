@@ -1,28 +1,28 @@
 {
   "coverage_start": "2025-01-04",
-  "coverage_end": "2026-12-04",
-  "n": 619,
+  "coverage_end": "2026-12-05",
+  "n": 620,
   "by_year": {
     "2025": 330,
-    "2026": 289
+    "2026": 290
   },
   "n_2025": 330,
-  "n_2026": 289,
+  "n_2026": 290,
   "outcomes": {
-    "Success": 596,
+    "Success": 597,
     "Failure": 19,
     "Partial failure": 2,
     "Partial success": 1,
     "Success (near-orbital)": 1
   },
-  "full_success": 597,
+  "full_success": 598,
   "partial": 3,
   "failures": 19,
-  "full_success_rate": 96.4,
+  "full_success_rate": 96.5,
   "providers": [
     [
       "SpaceX",
-      303
+      304
     ],
     [
       "CASC",
@@ -164,7 +164,7 @@
   "countries": [
     [
       "United States",
-      327
+      328
     ],
     [
       "China",
@@ -218,7 +218,7 @@
   "orbits": [
     [
       "LEO",
-      383
+      384
     ],
     [
       "SSO",
@@ -244,7 +244,7 @@
   "vehicles": [
     [
       "Falcon 9",
-      291
+      292
     ],
     [
       "Electron",
@@ -363,7 +363,7 @@
       3
     ]
   ],
-  "spacex": 303,
+  "spacex": 304,
   "casc": 137,
   "rocket_lab": 38,
   "monthly": [
@@ -599,11 +599,11 @@
     },
     {
       "month": "2026-12",
-      "total": 4,
-      "spacex": 1,
+      "total": 5,
+      "spacex": 2,
       "china": 2,
       "other": 1,
-      "success": 4,
+      "success": 5,
       "failure": 0,
       "partial": 0
     }
@@ -621,19 +621,19 @@
     "mission": "Thuraya 4-NGS"
   },
   "last": {
-    "date_utc": "2026-12-04",
-    "time_utc": "12:55",
+    "date_utc": "2026-12-05",
+    "time_utc": "21:00",
     "vehicle": "Falcon 9",
     "provider": "SpaceX",
     "country": "United States",
-    "launch_site": "Cape Canaveral",
+    "launch_site": "Vandenberg",
     "orbit_class": "LEO",
     "outcome": "Success",
-    "launch_tag": "2026-276",
-    "mission": "MDA CHORUS"
+    "launch_tag": "2026-277",
+    "mission": "NRO Starshield A10"
   },
-  "gcat_updated": "2026-12-05 01:37:33 UTC",
-  "gcat_updated_pretty": "5 December 2026, 01:37:33 UTC",
-  "as_of": "2026-12-05",
-  "generated_at_pacific": "5 December 2026, 6:25 a.m. Pacific"
+  "gcat_updated": "2026-12-05 23:32:42 UTC",
+  "gcat_updated_pretty": "5 December 2026, 23:32:42 UTC",
+  "as_of": "2026-12-06",
+  "generated_at_pacific": "5 December 2026, 5:03 p.m. Pacific"
 }
